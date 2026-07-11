@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import ClickRipple from "@/components/ui/ClickRipple";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -28,8 +29,9 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full scroll-smooth antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-white font-sans text-brand-dark">
-        {children}
+      <body className="min-h-full flex flex-col bg-[#071722] font-sans text-white">
+      <ClickRipple />
+      {children}
       </body>
     </html>
   );

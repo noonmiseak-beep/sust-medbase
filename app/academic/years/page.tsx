@@ -122,10 +122,6 @@ export default function AcademicYearsComponent() {
                       <h3 className="font-bold text-white group-hover:text-[#7AF8EA]">
                         {course.name}
                       </h3>
-
-                      <p className="text-xs text-white/40">
-                        {course.code}
-                      </p>
                     </div>
 
                   </div>

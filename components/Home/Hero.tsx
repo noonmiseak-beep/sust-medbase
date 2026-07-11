@@ -14,7 +14,7 @@ export default function Hero() {
           
           {/* Left */}
           <div>
-            <span className="rounded-full border border-cyan-400/20 bg-cyan-400/10 px-4 py-2 text-sm text-cyan-300">
+            <span className="rounded-full border border-cyan-400/20 bg-[#00BFA6]/10 text-[#37E8D5]">
               SUST MedBase
             </span>
 
@@ -29,15 +29,6 @@ export default function Hero() {
               community, and collaborative studying.
             </p>
 
-            <div className="mt-10 flex flex-wrap gap-4">
-              <button className="rounded-xl bg-cyan-400 px-7 py-3 font-semibold text-slate-900 transition hover:scale-105">
-                Get Started
-              </button>
-
-              <button className="rounded-xl border border-white/10 bg-white/5 px-7 py-3 text-white backdrop-blur-xl transition hover:bg-white/10">
-                Explore
-              </button>
-            </div>
 
             <HeroStats />
           </div>
