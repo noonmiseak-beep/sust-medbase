@@ -2,18 +2,18 @@
 
 :root {
   /* Background */
-  --background: #F8FAFC;
-  --foreground: #0A2540;
+  --background: #071722;
+  --foreground: #F8FAFC;
 
   /* Brand */
   --primary: #00BFA6;
   --primary-light: #E8FFFB;
 
   /* Surface */
-  --surface: #FFFFFF;
+  --surface: rgba(255, 255, 255, 0.05);
 
   /* Text */
-  --text: #0A2540;
+  --text: #F8FAFC;
   --muted: #637381;
 
   /* Radius */
@@ -53,8 +53,8 @@
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: #071722;
+  color: #F8FAFC;
   font-family: var(--font-geist-sans), system-ui, sans-serif;
 }
 
@@ -148,4 +148,46 @@ body {
     opacity: 1;
     transform: none;
   }
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes floatMedium {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes floatFast {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 9s ease-in-out infinite;
+}
+
+.animate-float-medium {
+  animation: floatMedium 7s ease-in-out infinite;
+}
+
+.animate-float-fast {
+  animation: floatFast 5.5s ease-in-out infinite;
 }

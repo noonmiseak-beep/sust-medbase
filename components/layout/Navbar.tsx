@@ -3,55 +3,57 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { Search, Menu, X } from "lucide-react";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
     <>
-      <nav className="fixed top-0 z-50 w-full border-b border-gray-100 bg-white/80 backdrop-blur-md">
-        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
-          
+      <nav className="fixed top-0 z-50 w-full border-b border-transparent bg-[#071722]/70 supports-[backdrop-filter]:bg-[#071722]/65 backdrop-blur-2xl">
+        <div className="mx-auto flex h-24 max-w-7xl items-center justify-between px-6">
+
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-3 shrink-0">
+          <Link href="/" className="flex shrink-0 items-center gap-3">
             <Image
               src="/logo.png"
               alt="SUST MedBase Logo"
-              width={50}
-              height={50}
+              width={78}
+              height={78}
+              className="drop-shadow-[0_0_20px_rgba(55,232,213,0.35)] transition-transform duration-300 hover:scale-105"
             />
             <div>
-              <p className="text-xl font-bold text-brand-dark">
+              <p className="text-xl font-bold tracking-tight text-white">
                 SUST MedBase
               </p>
-              <p className="text-xs text-brand-gray">
-                Official Platform of SUMSA
+              <p className="text-xs text-white/60">
+                Faculty of Medicine • SUST
               </p>
             </div>
           </Link>
 
           {/* Center Navigation */}
-          <div className="hidden flex-1 items-center justify-center gap-8 md:flex">
-            
+          <div className="hidden flex-1 items-center justify-center gap-10 md:flex">
+
             <Link
               href="/"
-              className="text-sm font-medium text-brand-gray transition-colors hover:text-brand-dark"
+              className="text-sm font-medium text-white/70 transition-colors duration-300 hover:text-white"
             >
               Home
             </Link>
 
-            <div className="flex items-center rounded-full border border-gray-200 bg-white px-4 py-2 text-sm text-brand-gray shadow-sm">
-              🔍
+            <div className="group flex w-72 items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2.5 text-sm text-white/70 shadow-inner backdrop-blur-xl transition-all duration-300 focus-within:border-[#37E8D5]/50 focus-within:shadow-[0_0_0_4px_rgba(55,232,213,0.12)] hover:border-white/25">
+              <Search className="h-4 w-4 shrink-0 text-white/50 transition-colors duration-300 group-focus-within:text-[#37E8D5]" />
               <input
                 type="text"
-                placeholder="Search resources..."
-                className="ml-2 w-48 bg-transparent outline-none"
+                placeholder="Search books, lectures, notes..."
+                className="w-full bg-transparent text-white placeholder:text-white/40 outline-none"
               />
             </div>
 
             <Link
               href="/contact"
-              className="text-sm font-medium text-brand-gray transition-colors hover:text-brand-dark"
+              className="text-sm font-medium text-white/70 transition-colors duration-300 hover:text-white"
             >
               Contact Us
             </Link>
@@ -62,9 +64,9 @@ export default function Navbar() {
           <div className="hidden md:flex">
             <Link
               href="/signup"
-              className="rounded-full bg-brand-teal px-5 py-2.5 text-sm font-semibold text-white transition-transform hover:scale-[1.02] active:scale-[0.98]"
+              className="rounded-full bg-gradient-to-r from-[#00BFA6] to-[#37E8D5] px-6 py-2.5 text-sm font-semibold text-white shadow-[0_4px_20px_rgba(0,191,166,0.35)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(55,232,213,0.45)] active:translate-y-0"
             >
-              Create Account →
+              Get Started
             </Link>
           </div>
 
@@ -72,42 +74,25 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setIsOpen(!isOpen)}
-            className="text-brand-dark md:hidden"
+            className="text-white transition-colors duration-300 hover:text-[#37E8D5] md:hidden"
             aria-expanded={isOpen}
             aria-label={isOpen ? "Close menu" : "Open menu"}
           >
-            <svg
-              className="h-6 w-6"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              {isOpen ? (
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M6 18L18 6M6 6l12 12"
-                />
-              ) : (
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M4 6h16M4 12h16M4 18h16"
-                />
-              )}
-            </svg>
+            {isOpen ? (
+              <X className="h-6 w-6" />
+            ) : (
+              <Menu className="h-6 w-6" />
+            )}
           </button>
         </div>
 
         {/* Mobile Menu */}
         {isOpen && (
-          <div className="flex flex-col gap-4 border-b border-gray-100 bg-white px-6 py-4 shadow-sm md:hidden">
+          <div className="flex flex-col gap-4 border-b border-white/10 bg-[#071722]/90 px-6 py-5 shadow-[0_8px_32px_rgba(0,0,0,0.35)] backdrop-blur-2xl md:hidden">
 
             <Link
               href="/"
-              className="font-medium text-brand-gray"
+              className="font-medium text-white/80 transition-colors duration-300 hover:text-white"
               onClick={() => setIsOpen(false)}
             >
               Home
@@ -115,36 +100,36 @@ export default function Navbar() {
 
             <Link
               href="/contact"
-              className="font-medium text-brand-gray"
+              className="font-medium text-white/80 transition-colors duration-300 hover:text-white"
               onClick={() => setIsOpen(false)}
             >
               Contact Us
             </Link>
 
-            <div className="flex items-center rounded-full border border-gray-200 bg-white px-4 py-2 text-sm text-brand-gray">
-              🔍
+            <div className="flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2.5 text-sm text-white/70 backdrop-blur-xl transition-all duration-300 focus-within:border-[#37E8D5]/50">
+              <Search className="h-4 w-4 shrink-0 text-white/50" />
               <input
                 type="text"
-                placeholder="Search..."
-                className="ml-2 w-full bg-transparent outline-none"
+                placeholder="Search books, lectures, notes..."
+                className="w-full bg-transparent text-white placeholder:text-white/40 outline-none"
               />
             </div>
 
-            <hr className="border-gray-100" />
+            <hr className="border-white/10" />
 
             <Link
               href="/signup"
-              className="w-full rounded-full bg-brand-teal py-2.5 text-center text-sm font-semibold text-white"
+              className="w-full rounded-full bg-gradient-to-r from-[#00BFA6] to-[#37E8D5] py-2.5 text-center text-sm font-semibold text-white shadow-[0_4px_20px_rgba(0,191,166,0.35)] transition-all duration-300 hover:-translate-y-0.5"
               onClick={() => setIsOpen(false)}
             >
-              Sign Up →
+              Get Started
             </Link>
           </div>
         )}
       </nav>
 
       {/* Spacer */}
-      <div className="h-20" aria-hidden="true" />
+      <div className="h-28" aria-hidden="true" />
     </>
   );
 }
