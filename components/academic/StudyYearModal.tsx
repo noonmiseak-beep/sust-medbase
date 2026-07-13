@@ -2,20 +2,13 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { academicStructure } from "@/data/academicStructure";
 
 interface StudyYearModalProps {
   open: boolean;
   onClose: () => void;
 }
 
-const academicYears = [
-  { id: "year-1", title: "Year 1", badge: "Y1", desc: "Fundamental Medical Sciences" },
-  { id: "year-2", title: "Year 2", badge: "Y2", desc: "Pre-Clinical Studies" },
-  { id: "year-3", title: "Year 3", badge: "Y3", desc: "Core Medical Sciences" },
-  { id: "year-4", title: "Year 4", badge: "Y4", desc: "Clinical Rotations" },
-  { id: "year-5", title: "Year 5", badge: "Y5", desc: "Advanced Clinical Training" },
-  { id: "internship", title: "Internship", badge: "HO", desc: "House Officer Resources" },
-];
 
 export default function StudyYearModal({ open, onClose }: StudyYearModalProps) {
   const router = useRouter();
@@ -37,6 +30,13 @@ export default function StudyYearModal({ open, onClose }: StudyYearModalProps) {
     router.push(`/academic/${slug}`);
     onClose();
   };
+
+    const academicYears = academicStructure.map((year) => ({
+      id: year.id,
+      title: year.name,
+      badge: year.name.replace("Year ", "Y"),
+      desc: year.description || "Medical Education Resources",
+    }));
 
   return (
     // تم رفع الـ z-index إلى 9999 لضمان الظهور فوق كل شيء

@@ -172,7 +172,9 @@ export default function AcademicHero() {
           </div>
 
           {/* الكرت الثاني */}
-          <div className="group relative w-full cursor-pointer rounded-[24px] border border-white/12 bg-white/[0.06] px-6 py-5.5 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.55)] backdrop-blur-2xl transition-all duration-300 hover:-translate-y-1">
+          <div 
+          onClick={() => router.push("/academic/basic")}
+          className="group relative w-full cursor-pointer rounded-[24px] border border-white/12 bg-white/[0.06] px-6 py-5.5 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.55)] backdrop-blur-2xl transition-all duration-300 hover:-translate-y-1">
             <div className="flex h-9.5 w-9.5 items-center justify-center rounded-xl bg-[#00BFA6]/15 text-[#7AF8EA]">
               <svg viewBox="0 0 24 24" className="h-4.5 w-4.5" fill="none" stroke="currentColor" strokeWidth="1.8">
                 <path d="M22 12h-4l-3 9L9 3l-3 9H2" strokeLinecap="round" strokeLinejoin="round" />

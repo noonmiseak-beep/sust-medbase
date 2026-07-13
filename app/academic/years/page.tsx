@@ -2,8 +2,9 @@
 "use client";
 
 import React, { useState } from "react";
-import { academicPlan } from "@/constants/curriculum";
 import { CourseBadge } from "@/components/academic/CourseBadge";
+import { subjects } from "@/data/curriculum";
+import Link from "next/link";
 
 const years = [
   { id: "1", name: "Year 1", semesters: ["Semester 1", "Semester 2"] },
@@ -17,7 +18,6 @@ export default function AcademicYearsComponent() {
   const [selectedYear, setSelectedYear] = useState(years[0]);
   const [activeSemester, setActiveSemester] = useState("Semester 1");
 
-  const currentCourses = academicPlan[activeSemester] || [];
 
   return (
     <main className="min-h-screen bg-[#071722] px-6 py-20 text-white">
@@ -104,37 +104,41 @@ export default function AcademicYearsComponent() {
             </h2>
 
 
-            {/* Courses */}
-            <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {/* Subjects */}
 
-              {currentCourses.map((course) => (
+<div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
 
-                <div
-                  key={course.code}
-                  className="group flex items-center justify-between rounded-2xl border border-white/10 bg-white/[0.04] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#00BFA6]/40 hover:bg-white/[0.07]"
-                >
+  {subjects.map((subject) => (
 
-                  <div className="flex items-center gap-4">
+    <Link
+      key={subject.slug}
+      href={`/academic/years/${selectedYear.id}/${activeSemester
+        .toLowerCase()
+        .replace(" ", "-")}/${subject.slug}`}
+      className="group flex items-center justify-between rounded-2xl border border-white/10 bg-white/[0.04] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#00BFA6]/40 hover:bg-white/[0.07]"
+    >
 
-                    <CourseBadge hours={course.hours} />
+      <div className="flex items-center gap-4">
 
-                    <div>
-                      <h3 className="font-bold text-white group-hover:text-[#7AF8EA]">
-                        {course.name}
-                      </h3>
-                    </div>
+        <CourseBadge hours={0} />
 
-                  </div>
+        <div>
+          <h3 className="font-bold text-white group-hover:text-[#7AF8EA]">
+            {subject.name}
+          </h3>
+        </div>
 
-                  <span className="text-[#7AF8EA]">
-                    →
-                  </span>
+      </div>
 
-                </div>
+      <span className="text-[#7AF8EA] text-lg">
+        →
+      </span>
 
-              ))}
+    </Link>
 
-            </div>
+  ))}
+
+</div>
 
 
           </div>
