@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { supabase } from "@/lib/supabase";
 
 // --- 1. كود النافذة المودال مدمج هنا مباشرة لمنع أي تعليق في الكاش أو المسارات ---
 interface StudyYearModalProps {
@@ -9,17 +10,61 @@ interface StudyYearModalProps {
   onClose: () => void;
 }
 
-const academicYears = [
-  { id: "year-1", title: "Year 1", badge: "Y1", desc: "Fundamental Medical Sciences" },
-  { id: "year-2", title: "Year 2", badge: "Y2", desc: "Pre-Clinical Studies" },
-  { id: "year-3", title: "Year 3", badge: "Y3", desc: "Core Medical Sciences" },
-  { id: "year-4", title: "Year 4", badge: "Y4", desc: "Clinical Rotations" },
-  { id: "year-5", title: "Year 5", badge: "Y5", desc: "Advanced Clinical Training" },
-  { id: "internship", title: "Internship", badge: "HO", desc: "House Officer Resources" },
-];
+interface AcademicYear {
+  id: string;
+  title: string;
+  badge: string;
+  desc: string;
+}
 
 function StudyYearModal({ open, onClose }: StudyYearModalProps) {
   const router = useRouter();
+  const [academicYears, setAcademicYears] = useState<AcademicYear[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    if (!open) return;
+
+    let isMounted = true;
+
+    const fetchAcademicYears = async () => {
+      try {
+        setIsLoading(true);
+
+        const { data, error } = await supabase
+          .from("curriculum_years")
+          .select("id, name, slug, display_order, created_at, updated_at")
+          .order("display_order", { ascending: true });
+
+        if (error) {
+          throw error;
+        }
+
+        if (isMounted) {
+          setAcademicYears(
+            (data ?? []).map((year) => ({
+              id: String(year.slug ?? year.id ?? ""),
+              title: String(year.name ?? ""),
+              badge: String(year.slug ?? ""),
+              desc: "",
+            }))
+          );
+        }
+      } catch (error) {
+        console.error("Failed to load academic years:", error);
+      } finally {
+        if (isMounted) {
+          setIsLoading(false);
+        }
+      }
+    };
+
+    fetchAcademicYears();
+
+    return () => {
+      isMounted = false;
+    };
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -70,31 +115,37 @@ function StudyYearModal({ open, onClose }: StudyYearModalProps) {
 
         {/* شبكة السنوات الدراسية */}
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {academicYears.map((year) => (
-            <div
-              key={year.id}
-              onClick={() => {
-                router.push(`/academic/${year.id}`);
-                onClose();
-              }}
-              className="group relative flex cursor-pointer items-center justify-between rounded-2xl border border-white/8 bg-white/[0.03] p-4.5 transition-all duration-300 hover:-translate-y-1 hover:border-[#00BFA6]/40 hover:bg-white/[0.07] hover:shadow-[0_0_20px_rgba(0,191,166,0.15)]"
-            >
-              <div className="flex items-center gap-3.5">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-xs font-bold text-[#37E8D5] group-hover:border-[#00BFA6]/30 group-hover:bg-[#00BFA6]/10">
-                  {year.badge}
-                </div>
-                <div className="flex flex-col">
-                  <span className="text-base font-bold tracking-tight text-white group-hover:text-[#37E8D5]">{year.title}</span>
-                  <span className="text-xs text-white/50 line-clamp-1">{year.desc}</span>
-                </div>
-              </div>
-              <div className="text-white/40 group-hover:translate-x-0.5 group-hover:text-[#37E8D5]">
-                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M5 12h14M12 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </div>
+          {isLoading ? (
+            <div className="col-span-full rounded-2xl border border-white/8 bg-white/[0.03] p-4 text-center text-sm text-white/60">
+              Loading academic years...
             </div>
-          ))}
+          ) : (
+            academicYears.map((year) => (
+              <div
+                key={year.id}
+                onClick={() => {
+                  router.push(`/academic/${year.id}`);
+                  onClose();
+                }}
+                className="group relative flex cursor-pointer items-center justify-between rounded-2xl border border-white/8 bg-white/[0.03] p-4.5 transition-all duration-300 hover:-translate-y-1 hover:border-[#00BFA6]/40 hover:bg-white/[0.07] hover:shadow-[0_0_20px_rgba(0,191,166,0.15)]"
+              >
+                <div className="flex items-center gap-3.5">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-xs font-bold text-[#37E8D5] group-hover:border-[#00BFA6]/30 group-hover:bg-[#00BFA6]/10">
+                    {year.badge}
+                  </div>
+                  <div className="flex flex-col">
+                    <span className="text-base font-bold tracking-tight text-white group-hover:text-[#37E8D5]">{year.title}</span>
+                    <span className="text-xs text-white/50 line-clamp-1">{year.desc}</span>
+                  </div>
+                </div>
+                <div className="text-white/40 group-hover:translate-x-0.5 group-hover:text-[#37E8D5]">
+                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M5 12h14M12 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </div>
+              </div>
+            ))
+          )}
         </div>
 
         <div className="mt-8 border-t border-white/6 pt-4 text-center">
