@@ -1,0 +1,118 @@
+import type { ClinicalTheme } from "@/lib/clinical-theme";
+import { supabase } from "@/lib/supabase";
+
+export type ClinicalSubjectSummary = {
+  id: string;
+  name: string;
+  slug: string;
+  semester: number;
+  creditHours: number;
+  theme: ClinicalTheme;
+};
+
+async function getSemesterIdsByNumbers(semesterNumbers: number[]): Promise<string[]> {
+  const { data, error } = await supabase
+    .from("semesters")
+    .select("id")
+    .in("semester_number", semesterNumbers);
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  return (data ?? []).map((semester: any) => String(semester.id));
+}
+
+export async function getClinicalSubjects(): Promise<ClinicalSubjectSummary[]> {
+  const semesterIds = await getSemesterIdsByNumbers([7, 8, 9, 10, 11, 12]);
+
+  const { data, error } = await supabase
+    .from("curriculum_subjects")
+    .select(`
+      id,
+      name,
+      slug,
+      display_order,
+      semesters (semester_number)
+    `)
+    .eq("is_active", true)
+    .in("semester_id", semesterIds)
+    .order("display_order", { ascending: true });
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  return (data ?? []).map((subject: any) => ({
+    id: String(subject.slug ?? subject.id ?? ""),
+    name: String(subject.name ?? ""),
+    slug: String(subject.slug ?? subject.id ?? ""),
+    semester: Number(subject.semesters?.semester_number ?? 0),
+    creditHours: 0,
+    theme: "medicine",
+  }));
+}
+
+export async function getSubjectBySlug(slug: string) {
+  const { data, error } = await supabase
+    .from("curriculum_subjects")
+    .select("*")
+    .eq("slug", slug)
+    .eq("is_active", true)
+    .maybeSingle();
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  return data;
+}
+
+export async function getSubjectResources(subjectId: string) {
+  const { data, error } = await supabase
+    .from("resource_subject_links")
+    .select(`
+      display_order,
+      resources (
+        title,
+        description,
+        resource_type,
+        status,
+        pdf_url
+      )
+    `)
+    .eq("curriculum_subject_id", subjectId)
+    .order("display_order", { ascending: true });
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  return (data ?? [])
+    .map((item: any) => item.resources)
+    .flat()
+    .filter(
+      (resource: any) => resource && resource.status === "published"
+    )
+    .map((resource: any) => ({
+      title: resource.title,
+      subtitle: resource.description ?? "",
+      type: resource.resource_type,
+      pdfUrl: resource.pdf_url ?? "",
+    }));
+}
+
+export async function getSubjectPageData(slug: string) {
+  const subject = await getSubjectBySlug(slug);
+
+  if (!subject) {
+    return null;
+  }
+
+  const resources = await getSubjectResources(subject.id);
+
+  return {
+    subject,
+    resources,
+  };
+}

@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import SubjectClient from "./subjectClient";
+import { getSubjectPageData } from "@/lib/services/subject-service";
 
 type Props = {
   params: Promise<{
@@ -14,7 +15,9 @@ export default async function SubjectPage({
 }: Props) {
   const { year, semester, subject } = await params;
 
-  if (!year || !semester || !subject) {
+  const subjectData = await getSubjectPageData(subject);
+
+  if (!year || !semester || !subject || !subjectData?.subject) {
     notFound();
   }
 
@@ -25,6 +28,7 @@ export default async function SubjectPage({
           year={year}
           semester={semester}
           subject={subject}
+          subjectData={subjectData}
         />
       </div>
     </main>

@@ -1,12 +1,38 @@
-import ClinicalSubjectCard from "./ClinicalSubjectCard";
+"use client";
 
-import { clinicalSubjects } from "@/data/clinical-subjects";
+import { useEffect, useState } from "react";
+
+import ClinicalSubjectCard from "./ClinicalSubjectCard";
+import {
+  getClinicalSubjects,
+  type ClinicalSubjectSummary,
+} from "@/lib/services/subject-service";
 
 export default function ClinicalGrid() {
+  const [subjects, setSubjects] = useState<ClinicalSubjectSummary[]>([]);
+
+  useEffect(() => {
+    let isMounted = true;
+
+    async function loadSubjects() {
+      const loadedSubjects = await getClinicalSubjects();
+
+      if (isMounted) {
+        setSubjects(loadedSubjects);
+      }
+    }
+
+    void loadSubjects();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
   return (
     <section className="mx-auto mt-10 max-w-6xl">
       <div className="grid gap-5">
-        {clinicalSubjects.map((subject) => (
+        {subjects.map((subject) => (
           <ClinicalSubjectCard
             key={subject.id}
             subject={subject}

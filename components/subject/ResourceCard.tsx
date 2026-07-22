@@ -4,13 +4,27 @@ type ResourceCardProps = {
   title: string;
   subtitle: string;
   type: string;
+  pdfUrl?: string;
 };
 
 export default function ResourceCard({
   title,
   subtitle,
   type,
+  pdfUrl,
 }: ResourceCardProps) {
+  const hasPdf = Boolean(pdfUrl && pdfUrl.trim());
+
+  const handleOpenPdf = () => {
+    if (!hasPdf) {
+      return;
+    }
+
+    if (typeof window !== "undefined") {
+      window.open(pdfUrl, "_blank", "noopener,noreferrer");
+    }
+  };
+
   return (
     <div
       className="
@@ -62,6 +76,8 @@ export default function ResourceCard({
       </div>
 
       <button
+        type="button"
+        onClick={hasPdf ? handleOpenPdf : undefined}
         className="
         rounded-lg
         border border-white/10

@@ -1,11 +1,17 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-import { ClinicalSubject } from "@/data/clinical-subjects";
-import { getClinicalTheme } from "@/lib/clinical-theme";
+import { getClinicalTheme, type ClinicalTheme } from "@/lib/clinical-theme";
 
 type Props = {
-  subject: ClinicalSubject;
+  subject: {
+    id: string | number;
+    name: string;
+    slug: string;
+    semester: number;
+    creditHours?: number;
+    theme: ClinicalTheme;
+  };
 };
 
 export default function ClinicalSubjectCard({ subject }: Props) {
@@ -68,7 +74,7 @@ export default function ClinicalSubjectCard({ subject }: Props) {
             </span>
 
             <span className="text-sm text-slate-400">
-              {subject.creditHours} Credit Hours
+              {subject.creditHours ?? 0} Credit Hours
             </span>
           </div>
         </div>

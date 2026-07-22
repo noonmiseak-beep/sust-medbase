@@ -4,6 +4,7 @@ export type Resource = {
   title: string;
   subtitle: string;
   type: string;
+  pdfUrl?: string;
 };
 
 type ResourceListProps = {
@@ -29,6 +30,7 @@ export default function ResourceList({
           title={resource.title}
           subtitle={resource.subtitle}
           type={resource.type}
+          pdfUrl={resource.pdfUrl}
         />
       ))}
     </div>

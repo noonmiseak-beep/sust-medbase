@@ -1,8 +1,8 @@
-import SubjectClient from "@/app/academic/years/[year]/[semester]/[subject]/subjectClient";
-
-import { clinicalSubjects } from "@/data/clinical-subjects";
-import { getClinicalTheme } from "@/lib/clinical-theme";
 import { notFound } from "next/navigation";
+
+import SubjectClient from "@/app/academic/years/[year]/[semester]/[subject]/subjectClient";
+import { getClinicalTheme } from "@/lib/clinical-theme";
+import { getSubjectPageData } from "@/lib/services/subject-service";
 
 type Props = {
   params: Promise<{
@@ -14,30 +14,26 @@ export default async function ClinicalSubjectPage({
   params,
 }: Props) {
   const { subject } = await params;
+  const subjectData = await getSubjectPageData(subject);
 
-  const clinicalSubject = clinicalSubjects.find(
-    (item) => item.slug === subject
-  );
-
-  if (!clinicalSubject) {
+  if (!subjectData?.subject) {
     notFound();
   }
 
-  const theme = getClinicalTheme(
-    clinicalSubject.theme
-  );
+  const theme = getClinicalTheme("medicine");
 
   return (
     <SubjectClient
       year="Clinical Sciences"
-      semester={`Semester ${clinicalSubject.semester}`}
-      subject={clinicalSubject.slug}
-      subjectTitle={clinicalSubject.name}
+      semester=""
+      subject={subjectData.subject.slug ?? subject}
+      subjectTitle={subjectData.subject.name}
       theme={{
         text: theme.text,
         icon: theme.icon,
       }}
-      themeKey={clinicalSubject.theme}
+      themeKey="medicine"
+      subjectData={subjectData}
     />
   );
 }

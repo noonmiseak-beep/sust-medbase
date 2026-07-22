@@ -223,20 +223,6 @@ export default function AcademicHero() {
           </div>
 
           {/* الكرت الثاني */}
-          <div 
-          onClick={() => router.push("/academic/basic")}
-          className="group relative w-full cursor-pointer rounded-[24px] border border-white/12 bg-white/[0.06] px-6 py-5.5 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.55)] backdrop-blur-2xl transition-all duration-300 hover:-translate-y-1">
-            <div className="flex h-9.5 w-9.5 items-center justify-center rounded-xl bg-[#00BFA6]/15 text-[#7AF8EA]">
-              <svg viewBox="0 0 24 24" className="h-4.5 w-4.5" fill="none" stroke="currentColor" strokeWidth="1.8">
-                <path d="M22 12h-4l-3 9L9 3l-3 9H2" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </div>
-            <h3 className="mt-3.5 text-lg font-bold tracking-tight text-white">Fundamental Subjects</h3>
-            <p className="mt-1 text-sm leading-relaxed text-white/60">Master basic medical sciences. Access full lectures and core modules for Anatomy, Physiology, Pathology, and Biochemistry.</p>
-            <div className="mt-3.5 inline-flex items-center gap-1 text-xs font-semibold text-[#7AF8EA]">Explore →</div>
-          </div>
-
-          {/* الكرت الثالث */}
           <div
               onClick={() => router.push("/academic/clinical")}
               className="group relative w-full cursor-pointer rounded-[24px] border border-white/12 bg-white/[0.06] px-6 py-5.5 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.55)] backdrop-blur-2xl transition-all duration-300 hover:-translate-y-1"
@@ -250,6 +236,7 @@ export default function AcademicHero() {
             <p className="mt-1 text-sm leading-relaxed text-white/60">Prepare for ward rounds and hospital rotations with curated files for internal Medicine, Surgery, Pediatrics, and OBGYN.</p>
             <div className="mt-3.5 inline-flex items-center gap-1 text-xs font-semibold text-[#7AF8EA]">Explore →</div>
           </div>
+
         </div>
       </div>
 

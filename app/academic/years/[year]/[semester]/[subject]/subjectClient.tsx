@@ -9,13 +9,18 @@ import SubjectTabs from "@/components/subject/SubjectTabs";
 import ResourceList from "@/components/subject/ResourceList";
 import SubjectSections from "@/components/subject/SubjectSections";
 
-import { subjectContent } from "@/data/subject-content";
 import { clinicalThemes } from "@/lib/clinical-theme";
+import type { Resource } from "@/components/subject/ResourceList";
 
 type Props = {
   year: string;
   semester: string;
   subject: string;
+
+  subjectData?: {
+    subject?: any;
+    resources?: any[];
+  };
 
   theme?: {
     text: string;
@@ -26,36 +31,46 @@ type Props = {
 
   subjectTitle?: string;
 };
-
 export default function SubjectClient({
   year,
   semester,
   subject,
+  subjectData,
   theme,
   themeKey,
   subjectTitle,
 }: Props) {
+  
   const [activeTab, setActiveTab] = useState("Lectures");
 
-  const currentSubject = subjectContent[subject];
-
-if (!currentSubject) {
-  return null;
-}
-
-const sections = currentSubject.sections ?? [];
-
+  const sections: string[] = [];
+ 
 const [activeSection, setActiveSection] = useState(
   sections[0] ?? ""
 );
 
 const subjectName =
-  subjectTitle ?? subject.replaceAll("-", " ");
+  subjectTitle ?? subjectData?.subject?.name ?? subject;
 
-const resources =
-  activeSection
-    ? currentSubject.content[activeSection]?.[activeTab] ?? []
-    : [];
+const resources: Resource[] = (subjectData?.resources ?? []) as Resource[];
+const filteredResources = resources.filter((resource) => {
+  const type = resource.type?.toLowerCase();
+
+  switch (activeTab) {
+    case "Lectures":
+      return type === "lecture";
+    case "Summaries & Notes":
+      return type === "summary";
+    case "Past Exams Papers":
+      return type === "past_exam";
+    case "Recommended References":
+      return type === "reference";
+    case "Recommended Videos & Channels":
+      return type === "video";
+    default:
+      return true;
+  }
+});
   const currentTheme = themeKey
   ? clinicalThemes[
       themeKey as keyof typeof clinicalThemes
@@ -125,7 +140,7 @@ const resources =
             onTabChange={setActiveTab}
           />
 
-          <ResourceList resources={resources} />
+          <ResourceList resources={filteredResources} />
         </section>
 
       </div>

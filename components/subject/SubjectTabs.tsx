@@ -1,4 +1,5 @@
-import {
+
+import { subjectTabs } from "@/lib/subject-tabs";import {
   BookOpen,
   FileText,
   GraduationCap,
@@ -6,28 +7,6 @@ import {
   Video,
 } from "lucide-react";
 
-const tabs = [
-  {
-    name: "Lectures",
-    icon: BookOpen,
-  },
-  {
-    name: "Summaries & Notes",
-    icon: NotebookPen,
-  },
-  {
-    name: "Past Exams Papers",
-    icon: FileText,
-  },
-  {
-    name: "Recommended References",
-    icon: GraduationCap,
-  },
-  {
-    name: "Recommended Videos & Channels",
-    icon: Video,
-  },
-];
 
 type SubjectTabsProps = {
   activeTab: string;
@@ -40,7 +19,7 @@ export default function SubjectTabs({
 }: SubjectTabsProps) {
   return (
     <div className="flex flex-wrap gap-3 border-b border-white/10 pb-6">
-      {tabs.map((tab) => {
+      {subjectTabs.map((tab) => {
         const Icon = tab.icon;
 
         return (
