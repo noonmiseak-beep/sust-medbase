@@ -25,13 +25,15 @@ async function getSemesterIdsByNumbers(semesterNumbers: number[]): Promise<strin
 
 export async function getClinicalSubjects(): Promise<ClinicalSubjectSummary[]> {
   const semesterIds = await getSemesterIdsByNumbers([7, 8, 9, 10, 11, 12]);
-
+ 
+  console.log("Semester IDs:", semesterIds);
+  
   const { data, error } = await supabase
     .from("curriculum_subjects")
     .select(`
       id,
       name,
-      slug,
+      slug, 
       display_order,
       semesters (semester_number)
     `)
@@ -42,14 +44,50 @@ export async function getClinicalSubjects(): Promise<ClinicalSubjectSummary[]> {
   if (error) {
     throw new Error(error.message);
   }
-
+    console.table(
+  data?.map((subject: any) => ({
+    name: subject.name,
+    slug: subject.slug,
+  }))
+); 
   return (data ?? []).map((subject: any) => ({
     id: String(subject.slug ?? subject.id ?? ""),
     name: String(subject.name ?? ""),
     slug: String(subject.slug ?? subject.id ?? ""),
     semester: Number(subject.semesters?.semester_number ?? 0),
     creditHours: 0,
-    theme: "medicine",
+    theme:
+  subject.slug === "internal-medicine"
+    ? "medicine"
+    : subject.slug === "radiology-and-medical-imaging"
+    ? "radiology"
+    : subject.slug === "dermatology"
+    ? "dermatology"
+    : subject.slug === "family-medicine"
+    ? "family"
+    : subject.slug === "pediatrics"
+    ? "pediatrics"
+    : subject.slug === "psychiatry"
+    ? "psychiatry"
+    : subject.slug === "surgery"
+    ? "surgery"
+    : subject.slug === "orthopedics"
+    ? "orthopedics"
+    : subject.slug === "otorhinolaryngology"
+    ? "ent"
+    : subject.slug === "ophthalmology"
+    ? "ophthalmology"
+    : subject.slug === "anaesthesia"
+    ? "anesthesia"
+    : subject.slug === "obstetrics-and-gynecology"
+    ? "obgyn"
+    : subject.slug === "emergency-medicine"
+    ? "emergency"
+    : subject.slug === "oncology"
+    ? "oncology"
+    : subject.slug === "forensic-medicine"
+    ? "forensic"
+    : "medicine",
   }));
 }
 

@@ -1,3 +1,0 @@
-export default function SubjectCard() {
-  return null;
-}

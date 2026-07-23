@@ -173,9 +173,14 @@ export default function AcademicYearsComponent() {
 
 
   return (
-    <main className="min-h-screen bg-[#071722] px-6 py-20 text-white">
+    <main className="relative min-h-screen overflow-hidden px-6 py-20 text-white">
+      <div
+        className="absolute inset-0 bg-cover bg-center"
+        style={{ backgroundImage: "url('/images/academic-library-bg.png')" }}
+      />
+      <div className="absolute inset-0 bg-[#071722]/80" />
 
-      <div className="mx-auto max-w-7xl">
+      <div className="relative z-10 mx-auto max-w-7xl">
 
         {/* Header */}
         <div className="text-center mb-12">

@@ -1,8 +1,18 @@
+"use client";
+
 import { Search } from "lucide-react";
 
-export default function ClinicalSearch() {
+type Props = {
+  searchQuery: string;
+  setSearchQuery: (value: string) => void;
+};
+
+export default function ClinicalSearch({
+  searchQuery,
+  setSearchQuery,
+}: Props) {
   return (
-    <div className="relative mx-auto mt-8 w-full max-w-2xl">
+    <div className="relative mx-auto mt-8 w-full max-w-xl">
       <Search
         className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500"
         size={20}
@@ -11,6 +21,8 @@ export default function ClinicalSearch() {
       <input
         type="text"
         placeholder="Search clinical subjects..."
+        value={searchQuery}
+        onChange={(e) => setSearchQuery(e.target.value)}
         className="
           h-14
           w-full
