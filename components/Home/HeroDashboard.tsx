@@ -31,7 +31,7 @@ export default function HeroDashboard() {
         <Link
           href={link}
           key={title}
-          className="group block rounded-3xl border border-white/10 bg-white/5 p-5 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400/40 hover:bg-white/10"
+          className="group block rounded-3xl border border-white/30 bg-[#06383C]/40 p-4 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400/40 hover:bg-[#06383C]/90"
         >
           <div className="mb-4 flex items-center justify-between">
             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-cyan-400/10 text-cyan-300">

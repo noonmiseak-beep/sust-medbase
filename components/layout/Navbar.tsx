@@ -10,23 +10,23 @@ export default function Navbar() {
 
   return (
     <>
-      <nav className="fixed top-0 z-50 w-full border-b border-transparent bg-[#071722]/70 supports-[backdrop-filter]:bg-[#071722]/65 backdrop-blur-2xl">
-        <div className="mx-auto flex h-24 max-w-7xl items-center justify-between px-6">
+      <nav className="fixed top-0 z-50 w-full border-b border-transparent bg-[#071722]/70 supports-[backdrop-filter]:bg-[#06393C]/30 backdrop-blur-2xl">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-10 py-4">
 
           {/* Logo */}
           <Link href="/" className="flex shrink-0 items-center gap-3">
             <Image
               src="/logo.png"
               alt="SUST MedBase Logo"
-              width={78}
-              height={78}
+              width={60}
+              height={60}
               className="drop-shadow-[0_0_20px_rgba(55,232,213,0.35)] transition-transform duration-300 hover:scale-105"
             />
             <div>
               <p className="text-xl font-bold tracking-tight text-white">
                 SUST MedBase
               </p>
-              <p className="text-xs text-white/60">
+              <p className="text-xs text-white/">
                 Faculty of Medicine • SUST
               </p>
             </div>

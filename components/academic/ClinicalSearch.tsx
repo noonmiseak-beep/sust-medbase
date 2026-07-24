@@ -12,9 +12,9 @@ export default function ClinicalSearch({
   setSearchQuery,
 }: Props) {
   return (
-    <div className="relative mx-auto mt-8 w-full max-w-xl">
+    <div className="relative mx-auto mt-9 w-full max-w-xl">
       <Search
-        className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500"
+        className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-300 pointer-events-none z-10"
         size={20}
       />
 
@@ -28,12 +28,13 @@ export default function ClinicalSearch({
           w-full
           rounded-2xl
           border
-          border-white/10
+          border-white/30
           bg-white/5
+          backdrop-blur-md
           pl-12
           pr-4
           text-white
-          placeholder:text-slate-500
+          placeholder:text-slate-300
           outline-none
           transition-all
           focus:border-cyan-500/50

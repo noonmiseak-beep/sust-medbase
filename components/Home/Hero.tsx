@@ -19,9 +19,9 @@ export default function Hero() {
             </span>
 
             <h1 className="mt-6 text-5xl font-bold leading-tight text-white lg:text-7xl">
-              Learn Smarter.
-              <br />
-              Study Better.
+              Official Platform <br />
+              For SUMSA
+              
             </h1>
 
             <p className="mt-6 max-w-xl text-lg leading-8 text-slate-300">
