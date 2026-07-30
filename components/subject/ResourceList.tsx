@@ -1,10 +1,12 @@
 import ResourceCard from "./ResourceCard";
 
 export type Resource = {
+  id: string;
   title: string;
   subtitle: string;
   type: string;
   pdfUrl?: string;
+  externalUrl?: string;
 };
 
 type ResourceListProps = {
@@ -25,13 +27,15 @@ export default function ResourceList({
   return (
     <div className="mx-auto mt-8 max-w-3xl space-y-4">
       {resources.map((resource) => (
-        <ResourceCard
-          key={resource.title}
-          title={resource.title}
-          subtitle={resource.subtitle}
-          type={resource.type}
-          pdfUrl={resource.pdfUrl}
-        />
+      <ResourceCard
+        key={resource.id}
+        id={resource.id}
+        title={resource.title}
+        subtitle={resource.subtitle}
+        type={resource.type}
+        pdfUrl={resource.pdfUrl}
+        externalUrl={resource.externalUrl}
+      />
       ))}
     </div>
   );

@@ -3,46 +3,96 @@ import backgroundImage from "public/images/mm.png";
 export default function HeroBackground() {
   return (
     <>
-      {/* Base Background */}
-      <div className="absolute inset-0 -z-30 bg-[#071722]" />
+      {/* Mobile Premium Background */}
+<div className="fixed inset-0 bg-[#061A22] md:hidden" />
 
-      {/* Aurora Glow */}
-      <div className="absolute left-0 top-0 -z-20 h-[500px] w-[500px] rounded-full bg-cyan-500/15 blur-[140px]" />
 
-      <div className="absolute right-0 top-24 -z-20 h-[450px] w-[450px] rounded-full bg-sky-400/10 blur-[150px]" />
+{/* Mobile Aurora Glow */}
+<div
+  className="
+    absolute
+    left-1/2
+    top-10
+    -z-20
+    h-[360px]
+    w-[360px]
+    -translate-x-1/2
+    rounded-full
+    bg-[#37E8D5]/15
+    blur-[130px]
+    md:hidden
+  "
+/>
 
-      <div className="absolute bottom-0 left-1/2 -z-20 h-[400px] w-[400px] -translate-x-1/2 rounded-full bg-cyan-300/10 blur-[170px]" />
-    
-     {/* Page Background */}
+
+{/* Mobile Secondary Glow */}
+<div
+  className="
+    absolute
+    bottom-20
+    right-[-80px]
+    -z-20
+    h-[260px]
+    w-[260px]
+    rounded-full
+    bg-cyan-500/10
+    blur-[120px]
+    md:hidden
+  "
+/>
+
+      {/* Desktop Base Background */}
+      <div className="absolute inset-0 -z-30 hidden bg-[#09535C] md:block" />
+
+
+      {/* Desktop Image Background */}
       <div
         className="
           fixed
           inset-0
+          hidden
           bg-cover
           bg-center
           bg-no-repeat
           blur
           brightness-75
-          placeholder:text-slate-300
+          md:block
         "
         style={{
           backgroundImage: "url('/images/mm.png')",
         }}
       />
-      {/* Grid Overlay */}
+
+
+      {/* Desktop Vignette */}
       <div
-        className="absolute inset-0 -z-10 opacity-[0.05]"
-        style={{
-          backgroundImage: `
-            linear-gradient(rgba(255,255,255,.15) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(255,255,255,.15) 1px, transparent 1px)
-          `,
-          backgroundSize: "70px 70px",
-        }}
+        className="
+          absolute
+          inset-0
+          -z-10
+          hidden
+          bg-gradient-to-b
+          from-transparent
+          via-transparent
+          to-[#09535C]
+          md:block
+        "
       />
 
-      {/* Vignette */}
-      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-transparent via-transparent to-[#071722]" />
+
+      {/* Mobile Vignette (lighter) */}
+      <div
+        className="
+          absolute
+          inset-0
+          -z-10
+          bg-gradient-to-b
+          from-transparent
+          via-transparent
+          to-[#09535C]/70
+          md:hidden
+        "
+      />
     </>
   );
 }

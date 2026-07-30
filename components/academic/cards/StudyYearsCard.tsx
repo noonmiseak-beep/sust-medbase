@@ -71,12 +71,11 @@ export default function StudyYearsCard() {
         </div>
 
         <h3 className="mt-3.5 text-lg font-bold tracking-tight text-white">
-          Study Years
+          Academic Curriculum
         </h3>
 
         <p className="mt-1 text-sm leading-relaxed text-white/60">
-          Navigate seamlessly through Pre-Clinical phases (Years 1-3) and
-          advanced Clinical curriculum blocks (Years 4-6).
+          Access your complete medical curriculum, from Year 1 to Year 5.
         </p>
 
         <div className="mt-3.5 inline-flex items-center gap-1 text-xs font-semibold text-[#7AF8EA]">

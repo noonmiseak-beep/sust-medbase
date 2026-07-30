@@ -75,7 +75,7 @@ export default function AcademicSearch() {
       </div>
 
       {searchQuery.trim() && (
-        <div className="mt-3 overflow-hidden rounded-2xl border border-white/10 bg-[#12304A]/90 backdrop-blur-xl">
+        <div className="mt-3 overflow-hidden rounded-2xl border border-white/20 bg-[#329794]/20 backdrop-blur-2xl">
           {filteredSubjects.length > 0 ? (
             filteredSubjects.map((subject) => (
               <div

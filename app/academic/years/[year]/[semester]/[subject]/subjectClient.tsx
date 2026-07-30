@@ -51,7 +51,9 @@ const [activeSection, setActiveSection] = useState(
 
 const subjectName =
   subjectTitle ?? subjectData?.subject?.name ?? subject;
-
+const creditHours = Number(
+  subjectData?.subject?.credit_hours ?? 0
+);
 const resources: Resource[] = (subjectData?.resources ?? []) as Resource[];
 const filteredResources = resources.filter((resource) => {
   const type = resource.type?.toLowerCase();
@@ -85,6 +87,7 @@ const filteredResources = resources.filter((resource) => {
             year={year}
             semester={semester}
             subjectName={subjectName}
+            creditHours={creditHours}
             titleColor={theme?.text}
             icon={
               currentTheme?.iconComponent && (

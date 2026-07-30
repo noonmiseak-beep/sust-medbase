@@ -34,6 +34,7 @@ export async function getClinicalSubjects(): Promise<ClinicalSubjectSummary[]> {
       id,
       name,
       slug, 
+      credit_hours,
       display_order,
       semesters (semester_number)
     `)
@@ -45,7 +46,7 @@ export async function getClinicalSubjects(): Promise<ClinicalSubjectSummary[]> {
     throw new Error(error.message);
   }
     console.table(
-  data?.map((subject: any) => ({
+    data?.map((subject: any) => ({
     name: subject.name,
     slug: subject.slug,
   }))
@@ -55,7 +56,7 @@ export async function getClinicalSubjects(): Promise<ClinicalSubjectSummary[]> {
     name: String(subject.name ?? ""),
     slug: String(subject.slug ?? subject.id ?? ""),
     semester: Number(subject.semesters?.semester_number ?? 0),
-    creditHours: 0,
+    creditHours: Number(subject.credit_hours ?? 0),
     theme:
   subject.slug === "internal-medicine"
     ? "medicine"
@@ -112,11 +113,13 @@ export async function getSubjectResources(subjectId: string) {
     .select(`
       display_order,
       resources (
+        id,
         title,
         description,
         resource_type,
         status,
-        pdf_url
+        pdf_url,
+       external_url
       )
     `)
     .eq("curriculum_subject_id", subjectId)
@@ -127,17 +130,19 @@ export async function getSubjectResources(subjectId: string) {
   }
 
   return (data ?? [])
-    .map((item: any) => item.resources)
-    .flat()
-    .filter(
-      (resource: any) => resource && resource.status === "published"
-    )
-    .map((resource: any) => ({
-      title: resource.title,
-      subtitle: resource.description ?? "",
-      type: resource.resource_type,
-      pdfUrl: resource.pdf_url ?? "",
-    }));
+  .map((item: any) => item.resources)
+  .flat()
+  .filter(
+    (resource: any) => resource && resource.status === "published"
+  )
+  .map((resource: any) => ({
+    id: resource.id,
+    title: resource.title,
+    subtitle: resource.description ?? "",
+    type: resource.resource_type,
+    pdfUrl: resource.pdf_url ?? "",
+    externalUrl: resource.external_url ?? "",
+  }));
 }
 
 export async function getSubjectPageData(slug: string) {
@@ -153,4 +158,23 @@ export async function getSubjectPageData(slug: string) {
     subject,
     resources,
   };
+}
+export async function getResourceById(id: string) {
+  const { data, error } = await supabase
+    .from("resources")
+    .select(`
+      id,
+      title,
+      description,
+      resource_type,
+      pdf_url
+    `)
+    .eq("id", id)
+    .maybeSingle();
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  return data;
 }

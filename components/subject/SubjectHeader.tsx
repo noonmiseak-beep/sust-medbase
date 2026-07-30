@@ -5,6 +5,8 @@ type SubjectHeaderProps = {
   semester: string;
   subjectName: string;
 
+  creditHours?: number;
+
   icon?: ReactNode;
   titleColor?: string;
   subtitle?: string;
@@ -14,6 +16,7 @@ export default function SubjectHeader({
   year,
   semester,
   subjectName,
+  creditHours,
   icon,
   titleColor = "text-white",
   subtitle = "Explore lectures, notes, references and educational resources.",
@@ -35,9 +38,8 @@ export default function SubjectHeader({
     >
       {(year || semester) && (
         <span className="text-sm text-[#7AF8EA]">
-          {year}
-          {year && semester ? " • " : ""}
-          {semester}
+          {creditHours} Credit Hours • Semester{" "}
+          {semester.replace("semester-", "")}
         </span>
       )}
 

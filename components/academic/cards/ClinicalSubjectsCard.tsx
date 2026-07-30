@@ -74,8 +74,7 @@ export default function ClinicalSubjectsCard() {
         </h3>
 
         <p className="mt-1 text-sm leading-relaxed text-white/60">
-          Prepare for ward rounds and hospital rotations with curated files
-          for Internal Medicine, Surgery, Pediatrics, and OBGYN.
+          Explore clinical resources for your hospital training journey.
         </p>
 
         <div className="mt-3.5 inline-flex items-center gap-1 text-xs font-semibold text-[#7AF8EA]">

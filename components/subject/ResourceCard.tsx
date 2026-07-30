@@ -1,29 +1,27 @@
 import { FileText } from "lucide-react";
+import Link from "next/link";
 
 type ResourceCardProps = {
+  id: string;
   title: string;
   subtitle: string;
   type: string;
   pdfUrl?: string;
+  externalUrl?: string;
 };
 
 export default function ResourceCard({
+  id,
   title,
   subtitle,
   type,
   pdfUrl,
+  externalUrl,
 }: ResourceCardProps) {
-  const hasPdf = Boolean(pdfUrl && pdfUrl.trim());
-
-  const handleOpenPdf = () => {
-    if (!hasPdf) {
-      return;
-    }
-
-    if (typeof window !== "undefined") {
-      window.open(pdfUrl, "_blank", "noopener,noreferrer");
-    }
-  };
+  const isPdf = Boolean(pdfUrl && pdfUrl.trim());
+  const isExternal = Boolean(
+    externalUrl && externalUrl.trim()
+  );
 
   return (
     <div
@@ -43,7 +41,6 @@ export default function ResourceCard({
       "
     >
       <div className="flex items-center gap-5">
-
         <div
           className="
           flex
@@ -72,25 +69,58 @@ export default function ResourceCard({
             {type}
           </span>
         </div>
-
       </div>
 
-      <button
-        type="button"
-        onClick={hasPdf ? handleOpenPdf : undefined}
-        className="
-        rounded-lg
-        border border-white/10
-        px-4
-        py-2
-        text-sm
-        text-[#7AF8EA]
-        transition
-        hover:bg-[#00BFA6]/10
-        "
-      >
-        Open →
-      </button>
+      {isPdf ? (
+        <Link
+          href={`/academic/resource/${id}`}
+          className="
+            rounded-lg
+            border border-white/10
+            px-4
+            py-2
+            text-sm
+            text-[#7AF8EA]
+            transition
+            hover:bg-[#00BFA6]/10
+          "
+        >
+          Open →
+        </Link>
+      ) : isExternal ? (
+        <a
+          href={externalUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="
+            rounded-lg
+            border border-white/10
+            px-4
+            py-2
+            text-sm
+            text-[#7AF8EA]
+            transition
+            hover:bg-[#00BFA6]/10
+          "
+        >
+          Open →
+        </a>
+      ) : (
+        <button
+          disabled
+          className="
+            cursor-not-allowed
+            rounded-lg
+            border border-white/10
+            px-4
+            py-2
+            text-sm
+            text-white/40
+          "
+        >
+          Unavailable
+        </button>
+      )}
     </div>
   );
 }
