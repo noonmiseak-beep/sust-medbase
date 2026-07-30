@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Document, Page, pdfjs } from "react-pdf";
 
 import "react-pdf/dist/Page/TextLayer.css";
@@ -19,6 +19,21 @@ type Props = {
 export default function PdfViewer({ url }: Props) {
   const [numPages, setNumPages] = useState(0);
   const [pageNumber, setPageNumber] = useState(1);
+  const [width, setWidth] = useState(800);
+
+  useEffect(() => {
+    function updateWidth() {
+      setWidth(Math.min(window.innerWidth - 40, 800));
+    }
+
+    updateWidth();
+
+    window.addEventListener("resize", updateWidth);
+
+    return () => {
+      window.removeEventListener("resize", updateWidth);
+    };
+  }, []);
 
   function onLoadSuccess({
     numPages,
@@ -103,7 +118,7 @@ export default function PdfViewer({ url }: Props) {
 
           <Page
             pageNumber={pageNumber}
-            width={800}
+            width={width}
           />
 
         </Document>
